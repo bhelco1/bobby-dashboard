@@ -4,5 +4,8 @@
   { "key": "routeserve", "path": "routeserve" },
   { "key": "atpr",       "path": "atpr" },
   { "key": "ostomate-web-dashboard", "path": "ostomate_web_dashboard" },
-  { "key": "sokocube",   "path": "sokocube" }
+  { "key": "sokocube",   "path": "sokocube" },
+  { "key": "fuelway",    "path": "Fuelway" },
+  { "key": "engineering-standard", "path": "engineering-standard" },
+  { "key": "bobby-dashboard", "path": "bobby-dashboard" }
 ]

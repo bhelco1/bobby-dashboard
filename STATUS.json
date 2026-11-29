@@ -1,0 +1,21 @@
+{
+  "name": "Pi Dashboard",
+  "tagline": "Personal start page on the Raspberry Pi, with the Projects and Testing results pages",
+  "updated": "2026-11-29",
+  "state": "waiting",
+  "planDoc": "../engineering-standard/conformance/2026-11-29.md",
+  "phases": [
+    { "id": "1", "name": "Retries off, recorded API responses, deploy from clean main", "status": "active" },
+    { "id": "2", "name": "Branch protection on main", "status": "todo" },
+    { "id": "3", "name": "Lint", "status": "todo" }
+  ],
+  "now": "PR open: Playwright retries are off, tests serve recorded API responses, deploy.sh runs only from a clean, up-to-date main and no longer commits or pushes.",
+  "next": [
+    "Merge the PR once Bobby gives the go-ahead",
+    "Turn on branch protection for main (engineering standard rule 7.2)"
+  ],
+  "waitingOnBobby": [
+    "Go-ahead to merge the engineering-standard PR",
+    "Approve a linter (a new dependency) before lint is added"
+  ]
+}
