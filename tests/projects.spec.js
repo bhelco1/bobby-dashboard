@@ -1,5 +1,5 @@
 // @ts-check
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./support/offline');
 const path = require('path');
 const fs = require('fs');
 const os = require('os');
