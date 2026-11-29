@@ -19,7 +19,7 @@ module.exports = defineConfig({
   testDir: './tests',
   outputDir: './test-artifacts',
   timeout: 15000,
-  retries: 1,
+  retries: 0,
   reporter: [
     ['list'],
     ['json', { outputFile: `playwright-results/${timestamp}/results.json` }],
