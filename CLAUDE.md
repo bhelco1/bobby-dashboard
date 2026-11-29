@@ -24,6 +24,11 @@ Uses Playwright. Tests live in `tests/`. Always run tests after changes.
 npm test
 ```
 
+Retries are off (engineering standard rule 5.2). Tests never call the live APIs: `tests/support/offline.js`
+serves the real responses recorded in `tests/fixtures/recorded/` and fails a test on any other external
+request. A new external call needs a recording (`tests/support/recordings.js`, then
+`node scripts/record-fixtures.js`).
+
 ## Key config locations (inside index.html)
 
 - **Weather location** — `latitude`/`longitude` in `loadWeather()` (Provo: 40.2338, -111.6585)
@@ -40,7 +45,8 @@ npm test
 
 ## Deploy
 
-See `deploy.sh`. Nightly test script: `scripts/nightly-test.sh`.
+See `deploy.sh`. It runs only from a clean `main` that equals `origin/main` and does no git commit or
+push, because changes reach `main` only by PR (engineering standard rule 7.1). Nightly test script: `scripts/nightly-test.sh`.
 
 ## Projects page
 

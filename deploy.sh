@@ -1,10 +1,32 @@
 #!/bin/bash
-# deploy.sh — Test, build report, sync to Apache, push to GitHub
-# Usage: ./deploy.sh
+# deploy.sh — Test, build report, sync to Apache
+# Usage: ./deploy.sh   (from a clean main that matches origin/main; changes reach main by PR)
 
 SERVER="pi@192.168.1.190"
 REMOTE_PATH="/var/www/html/"
 LOCAL_PATH="$(cd "$(dirname "$0")" && pwd)/"
+
+# ── Deploy only what is on GitHub's main ─────────────────────
+if [ -n "$(git -C "$LOCAL_PATH" status --porcelain)" ]; then
+  echo "❌ Working tree has uncommitted changes — deploy aborted."
+  echo "   Land them on main through a PR (or stash them), then deploy."
+  git -C "$LOCAL_PATH" status --short
+  exit 1
+fi
+BRANCH="$(git -C "$LOCAL_PATH" rev-parse --abbrev-ref HEAD)"
+if [ "$BRANCH" != "main" ]; then
+  echo "❌ On branch '$BRANCH', not main — deploy aborted."
+  exit 1
+fi
+if ! git -C "$LOCAL_PATH" fetch --quiet origin main; then
+  echo "❌ Could not fetch origin/main — deploy aborted."
+  exit 1
+fi
+if [ "$(git -C "$LOCAL_PATH" rev-parse main)" != "$(git -C "$LOCAL_PATH" rev-parse origin/main)" ]; then
+  echo "❌ Local main ($(git -C "$LOCAL_PATH" rev-parse --short main)) differs from origin/main ($(git -C "$LOCAL_PATH" rev-parse --short origin/main)) — deploy aborted."
+  echo "   Run 'git pull --ff-only' (or push your work through a PR), then deploy."
+  exit 1
+fi
 
 # ── Generate a shared timestamp for this run ─────────────────
 export TEST_TIMESTAMP=$(date '+%Y-%m-%d_%H-%M-%S')
@@ -103,22 +125,3 @@ bash scripts/sync-status.sh
 echo "🔒 Fixing permissions on Pi..."
 ssh -t "$SERVER" "sudo chown -R pi:www-data /var/www/html/ && sudo chmod -R 755 /var/www/html/"
 echo "✅ Permissions fixed"
-
-# ── Commit and push to GitHub ────────────────────────────────
-echo "📝 Committing to git..."
-git -C "$LOCAL_PATH" add -A
-git -C "$LOCAL_PATH" commit -m "Deploy $(date '+%Y-%m-%d %H:%M:%S')" 2>&1
-COMMIT_EXIT=$?
-if [ $COMMIT_EXIT -eq 0 ]; then
-  echo "✅ Committed"
-else
-  echo "ℹ️  Nothing new to commit"
-fi
-
-echo "⬆️  Pushing to GitHub..."
-git -C "$LOCAL_PATH" push origin HEAD 2>&1
-if [ $? -eq 0 ]; then
-  echo "✅ Pushed to GitHub"
-else
-  echo "⚠️  GitHub push failed — commits are safe locally, push manually if needed"
-fi

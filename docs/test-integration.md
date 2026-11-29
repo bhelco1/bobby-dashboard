@@ -19,7 +19,7 @@ Edit `test-results/projects.json` in this repo and add one entry:
 - `key` — URL-safe slug, no spaces. Used as the directory name and URL path.
 - `name` — Display name shown in the dropdown.
 
-Then run `./deploy.sh` from this repo to push the updated `projects.json` to the Pi. That's the only code change required — the dashboard reads the registry at runtime.
+Then land the change on `main` through a PR and run `./deploy.sh` from an up-to-date `main` to push the updated `projects.json` to the Pi. That's the only code change required — the dashboard reads the registry at runtime.
 
 ---
 
