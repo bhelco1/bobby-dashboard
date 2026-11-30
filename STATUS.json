@@ -5,9 +5,21 @@
   "state": "waiting",
   "planDoc": "../engineering-standard/conformance/2026-11-29.md",
   "phases": [
-    { "id": "1", "name": "Retries off, recorded API responses, deploy from clean main", "status": "done" },
-    { "id": "2", "name": "Branch protection on main", "status": "done" },
-    { "id": "3", "name": "Lint", "status": "active" }
+    {
+      "id": "1",
+      "name": "Retries off, recorded API responses, deploy from clean main",
+      "status": "done"
+    },
+    {
+      "id": "2",
+      "name": "Branch protection on main",
+      "status": "done"
+    },
+    {
+      "id": "3",
+      "name": "Lint",
+      "status": "active"
+    }
   ],
   "now": "PR open: ESLint lints the pages' inline scripts, shared.js, scripts/ and tests/, and CI fails on any lint error.",
   "next": [
@@ -15,7 +27,6 @@
     "Conformance test and statement (engineering standard rollout step 7)"
   ],
   "waitingOnBobby": [
-    "Go-ahead to merge the ESLint PR",
-    "Register bobby-dashboard in production testpulse and set its CI secret"
+    "Go-ahead to merge the ESLint PR"
   ]
 }
