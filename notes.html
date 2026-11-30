@@ -135,7 +135,7 @@
 // ============================================================
 const NOTES_KEY = 'dashboard-notes';
 const pad       = document.getElementById('notes-pad');
-const status    = document.getElementById('notes-status');
+const statusEl  = document.getElementById('notes-status');
 
 // Load saved notes
 pad.value = localStorage.getItem(NOTES_KEY) || '';
@@ -143,13 +143,13 @@ pad.value = localStorage.getItem(NOTES_KEY) || '';
 let saveTimer = null;
 
 pad.addEventListener('input', () => {
-  status.textContent = 'Saving...';
+  statusEl.textContent = 'Saving...';
   clearTimeout(saveTimer);
   saveTimer = setTimeout(() => {
     localStorage.setItem(NOTES_KEY, pad.value);
     const now = new Date();
     const t = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
-    status.textContent = `Saved at ${t}`;
+    statusEl.textContent = `Saved at ${t}`;
   }, 600);
 });
 
@@ -157,7 +157,7 @@ function clearNotes() {
   if (!confirm('Clear all notes? This cannot be undone.')) return;
   pad.value = '';
   localStorage.removeItem(NOTES_KEY);
-  status.textContent = 'Notes cleared';
+  statusEl.textContent = 'Notes cleared';
 }
 </script>
 </body>

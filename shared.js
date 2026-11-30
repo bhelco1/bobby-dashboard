@@ -65,14 +65,14 @@ async function fetchJsonWithFallback(url) {
   try {
     const res = await fetch(url);
     if (res.ok) return await res.json();
-  } catch (e) {}
+  } catch {}
   for (const buildProxy of CORS_PROXIES) {
     try {
       const res = await fetch(buildProxy(url));
       if (!res.ok) continue;
       const text = await res.text();
-      try { return JSON.parse(text); } catch (e) { continue; }
-    } catch (e) {}
+      try { return JSON.parse(text); } catch { continue; }
+    } catch {}
   }
   return null;
 }
@@ -181,7 +181,7 @@ async function loadTestBadge() {
         break;
       }
     }
-  } catch (e) { /* badge is optional */ }
+  } catch { /* badge is optional */ }
 }
 
 loadTestBadge();

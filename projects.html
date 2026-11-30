@@ -303,7 +303,7 @@ async function loadProjects() {
     const res = await fetch('project-status/status.json?nc=' + Date.now());
     if (!res.ok) throw new Error(res.status);
     data = await res.json();
-  } catch (e) {
+  } catch {
     listEl.innerHTML = `<p class="error-note">No project status yet. On the Mac, run
       <code>bash scripts/sync-status.sh</code> in bobby-dashboard (or install the agent with
       <code>bash scripts/install-status-agent.sh</code>).</p>`;

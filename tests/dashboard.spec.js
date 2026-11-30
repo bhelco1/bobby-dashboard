@@ -363,17 +363,9 @@ test.describe('Testing Results page — project switcher', () => {
   });
 
   test('dropdown options are loaded dynamically from projects.json (not hardcoded in HTML)', async ({ page }) => {
-    // The select element must start empty in the HTML source — options are injected by initProjects()
-    const source = await page.evaluate(() => {
-      const raw = document.documentElement.outerHTML;
-      // Look for a hardcoded <option> inside the project-select in the original HTML
-      return raw.includes('value="bobby-dashboard"') && raw.includes('option');
-    });
     // At runtime the options exist (populated by JS), but the initial HTML has no options
-    const initialHTML = await page.evaluate(() =>
-      document.getElementById('project-select')?.innerHTML ?? ''
-    );
-    expect(initialHTML).toContain('bobby-dashboard');
+    await expect(page.locator('#project-select')).toContainText('Bobby Dashboard');
+    expect(await page.locator('#project-select').innerHTML()).toContain('bobby-dashboard');
   });
 
   test('dropdown has Bobby Dashboard and Ostomate Android options after load', async ({ page }) => {

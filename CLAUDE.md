@@ -13,6 +13,7 @@ Other HTML files: `projects.html`, `bookmarks.html`, `notes.html`, `contact.html
 ```bash
 npm run serve       # serve at http://localhost:3000
 npm test            # Playwright tests
+npm run lint        # ESLint: inline page scripts, shared.js, scripts/, tests/
 npm run test:report # view last test report
 ```
 

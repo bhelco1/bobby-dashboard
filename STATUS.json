@@ -5,17 +5,16 @@
   "state": "waiting",
   "planDoc": "../engineering-standard/conformance/2026-11-29.md",
   "phases": [
-    { "id": "1", "name": "Retries off, recorded API responses, deploy from clean main", "status": "active" },
-    { "id": "2", "name": "Branch protection on main", "status": "todo" },
-    { "id": "3", "name": "Lint", "status": "todo" }
+    { "id": "1", "name": "Retries off, recorded API responses, deploy from clean main", "status": "done" },
+    { "id": "2", "name": "Branch protection on main", "status": "done" },
+    { "id": "3", "name": "Lint", "status": "active" }
   ],
-  "now": "PR open: Playwright retries are off, tests serve recorded API responses, deploy.sh runs only from a clean, up-to-date main and no longer commits or pushes.",
+  "now": "PR open: ESLint lints the pages' inline scripts, shared.js, scripts/ and tests/, and CI fails on any lint error.",
   "next": [
-    "Merge the PR once Bobby gives the go-ahead",
-    "Turn on branch protection for main (engineering standard rule 7.2)"
+    "Merge the lint PR once Bobby gives the go-ahead",
+    "Conformance test and statement (engineering standard rollout step 7)"
   ],
   "waitingOnBobby": [
-    "Go-ahead to merge the engineering-standard PR",
-    "Approve a linter (a new dependency) before lint is added"
+    "Go-ahead to merge the ESLint PR"
   ]
 }

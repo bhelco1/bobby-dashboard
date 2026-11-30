@@ -5,10 +5,15 @@
   "scripts": {
     "test": "node --no-deprecation ./node_modules/.bin/playwright test",
     "test:report": "playwright show-report",
+    "lint": "eslint .",
     "serve": "serve . -p 3000"
   },
   "devDependencies": {
+    "@eslint/js": "10.0.1",
     "@playwright/test": "^1.44.0",
+    "eslint": "10.16.0",
+    "eslint-plugin-html": "8.2.1",
+    "globals": "17.14.0",
     "serve": "^14.2.3"
   },
   "repository": {
