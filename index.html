@@ -332,7 +332,7 @@ async function tryFetchNews(query) {
       if (!res.ok) continue;
       const items = parseRssItems(await res.text(), 5);
       if (items.length > 0) return items;
-    } catch (e) {}
+    } catch {}
   }
   return [];
 }
@@ -473,9 +473,9 @@ async function fetchJokeFromApi() {
     try { const r = await fetch(u, { signal: ctrl.signal }); clearTimeout(id); return r; }
     catch (e) { clearTimeout(id); throw e; }
   };
-  try { const res = await fetchWithTimeout(url); if (res.ok) { const j = await res.json(); if (j?.setup && j?.punchline) return j; } } catch (e) {}
+  try { const res = await fetchWithTimeout(url); if (res.ok) { const j = await res.json(); if (j?.setup && j?.punchline) return j; } } catch {}
   for (const buildProxy of CORS_PROXIES) {
-    try { const res = await fetchWithTimeout(buildProxy(url)); if (!res.ok) continue; const j = JSON.parse(await res.text()); if (j?.setup && j?.punchline) return j; } catch (e) {}
+    try { const res = await fetchWithTimeout(buildProxy(url)); if (!res.ok) continue; const j = JSON.parse(await res.text()); if (j?.setup && j?.punchline) return j; } catch {}
   }
   return null;
 }
@@ -535,7 +535,7 @@ async function loadWordOfDay() {
         return;
       }
     }
-  } catch (e) {}
+  } catch {}
   document.getElementById('wotd-def').textContent = 'Definition unavailable today.';
 }
 loadWordOfDay();
@@ -564,7 +564,7 @@ async function loadProjectsCard() {
     const res = await fetch('project-status/status.json?nc=' + Date.now());
     if (!res.ok) throw new Error(res.status);
     data = await res.json();
-  } catch (e) {
+  } catch {
     listEl.innerHTML = '<li class="error-note">Project status unavailable. <a href="projects.html">Details</a></li>';
     return;
   }

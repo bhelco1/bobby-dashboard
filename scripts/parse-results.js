@@ -64,7 +64,7 @@ if (fs.existsSync(srcReport)) {
 const manifestFile = path.join(REPORTS_DIR, 'manifest.json');
 let manifest = [];
 if (fs.existsSync(manifestFile)) {
-  try { manifest = JSON.parse(fs.readFileSync(manifestFile, 'utf8')); } catch {}
+  try { manifest = JSON.parse(fs.readFileSync(manifestFile, 'utf8')); } catch { /* unreadable manifest: start a new one */ }
 }
 
 const entry = {

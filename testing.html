@@ -249,7 +249,7 @@ async function loadResults() {
   try {
     const res = await fetch(`/test-results/${proj.key}/manifest.json`, { cache: 'no-store' });
     if (res.ok) data = await res.json();
-  } catch (e) {}
+  } catch {}
 
   if (!Array.isArray(data) || !data.length) {
     tbody.innerHTML = `<tr><td colspan="${COL_COUNT}" class="no-results">No test runs recorded yet.</td></tr>`;
@@ -299,7 +299,7 @@ async function initProjects() {
   try {
     const res = await fetch('/test-results/projects.json');
     if (res.ok) projects = await res.json();
-  } catch (e) {}
+  } catch {}
 
   if (!projects.length) {
     select.innerHTML = '<option disabled>No projects found</option>';
