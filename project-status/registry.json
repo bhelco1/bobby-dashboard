@@ -7,5 +7,6 @@
   { "key": "sokocube",   "path": "sokocube" },
   { "key": "fuelway",    "path": "Fuelway" },
   { "key": "engineering-standard", "path": "engineering-standard" },
+  { "key": "geometric-drawing-studio", "path": "geometric-drawing-studio" },
   { "key": "bobby-dashboard", "path": "bobby-dashboard" }
 ]
